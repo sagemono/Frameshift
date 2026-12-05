@@ -2,13 +2,11 @@
 
 An lv1 write primitive on the PlayStation 3, from an unprivileged application, through a bug in the hypervisor's periodic tracer.
 
-`frameshift.h` uses it to install lv1 peek and poke, at hypercalls 182 and 183 for the CFW convention and 34 and 35 for the HEN one. Include the header, call `frameshift_install()`, and on a win you talk to lv1 with `hc(182, addr, ...)` and `hc(183, addr, value, ...)`. It is the whole thing in one file and depends on nothing but the crt beside it.
-
 How it works, what it measures at, and why it does not always win: https://sage.derg.lol/2026/frameshift/
 
 ## Read this first
 
-A miss is not free. Some launches hang the console: lv1 faults and the power button is the only way out. Nothing is damaged and nothing is written to storage, but while it is happening this looks exactly like a YLOD. Syscon will register a checkstop error and shut off the console. This is not a YLOD.
+A miss is not free. Some launches hang the console: lv1 faults and the power button is the only way out. Nothing is damaged and nothing is written to storage, but while it is happening this behaves exactly like a YLOD. Syscon will register a checkstop and livelock error then shut off the console. This is not a YLOD in the sense of a hardware failure.
  
 It wins about two thirds of the time, and nothing it installs survives a reboot.
 
