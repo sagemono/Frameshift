@@ -1,0 +1,6 @@
+*.elf
+*.self
+*.pkg
+EBOOT.BIN
+PARAM.SFO
+pkg_staging/
