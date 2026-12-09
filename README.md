@@ -2,19 +2,13 @@
 
 An lv1 write primitive on the PlayStation 3, from an unprivileged application, through a bug in the hypervisor's periodic tracer.
 
-How it works and what it measures at: https://sage.derg.lol/2026/frameshift/
+How it works, what it measures at, and why it does not always win: https://sage.derg.lol/2026/frameshift/
 
 ## Read this first
 
 A miss is not free. Some launches hang the console: lv1 faults and the power button is the only way out. Nothing is damaged and nothing is written to storage, but while it is happening this behaves exactly like a YLOD. Syscon will register a checkstop and livelock error then shut off the console. This is not a YLOD in the sense of a hardware failure.
  
 Nothing it installs survives a reboot.
-
-This build won 30 of 30 launches on the one console it has been measured on. Counting two instrumented builds of the same groom that are not in this repository, 41 of 41, none of them hanging. One console and 41 launches is not a guarantee, and the paragraph above still stands.
-
-The reason it wins that often is arithmetic rather than luck. Of the arenas it aims at, every third one has the object it needs sitting at the start, so arming three in a row covers every phase of that period and it arms up to seven. What varies between launches is which of the three phases comes first, and that is not predictable, which is why it aims at more than three.
-
-A miss leaves lv1 holding arenas whose first chunk header has been zeroed, and its leak check walks an arena by those headers when the partition stops, so on a zero it would never finish. The header writes a terminator into each arena it touched to end that walk. Without it a miss makes the console hang on shutdown rather than during the launch.
 
 ## What it needs
 
