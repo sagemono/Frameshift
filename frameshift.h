@@ -1,4 +1,4 @@
-// Frameshift
+// Frameshift 1.1.0
 //
 // This is a machine for making cows
 //
@@ -6,9 +6,9 @@
 //
 // https://venetiansnares.bandcamp.com/track/vache
 
-#pragma once
+                #pragma once
                 #define az(ee, ef, eg) hc(0, (ee), (ef), 0, 0, 0, (eg), 0)
-                                       #define bv(j) hc(13, (j), 0, 0, 0, 0, 0, 0)
+                #define bv(j) hc(13, (j), 0, 0, 0, 0, 0, 0)
                 #define aa 12
 
                                                              /*-*/
